@@ -6,7 +6,7 @@
 
 ## Giao diện thực hành
 
-Mở [Studio Week 04](studio.html) bằng trình duyệt. Trang có tab cho từng exercise, practice lab và mini-project; form input, nút chạy mô phỏng, output, mã Python tham khảo và phiếu minh chứng lưu cục bộ.
+Mở [Studio Week 04](../../../../student-web/week04/index.html) bằng trình duyệt. Trang có tab cho từng exercise, practice lab và mini-project; form input, nút chạy mô phỏng, output, mã Python tham khảo và phiếu minh chứng lưu cục bộ.
 
 Giao diện mô phỏng logic của bài Python bằng JavaScript, không thực thi trực tiếp file `.py`. Mỗi phần có liên kết đến mã Python để chạy và kiểm tra riêng tại máy.
 
