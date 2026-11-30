@@ -6,7 +6,7 @@
 
 ## Giao diện thực hành
 
-Mở [Studio Week 03](studio.html) bằng trình duyệt. Trang có các tab theo từng phần, form nhập dữ liệu, nút chạy mô phỏng, vùng output, mã Python tham khảo và phiếu minh chứng tự lưu cục bộ.
+Mở [Studio Week 03](../../../../student-web/week03/index.html) bằng trình duyệt. Trang có các tab theo từng phần, form nhập dữ liệu, nút chạy mô phỏng, vùng output, mã Python tham khảo và phiếu minh chứng tự lưu cục bộ.
 
 Các nút chạy trên trang **mô phỏng hành vi của bài Python bằng JavaScript** để người học thử nhanh input thường/biên/sai; chúng không thực thi trực tiếp file `.py`. Mỗi phần có liên kết đến file Python gốc để chạy bằng Python tại máy.
 
