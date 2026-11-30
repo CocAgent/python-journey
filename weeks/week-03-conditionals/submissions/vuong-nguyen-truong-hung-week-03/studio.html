@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Python Journey · Week 03 Studio</title>
+<style>
+:root{--bg:#f1f5f9;--surface:#fff;--soft:#f8fafc;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--field:#fff;--field-line:#cbd5e1;--blue:#2563eb;--blue2:#1d4ed8;--blue-soft:#eff6ff;--green:#059669;--red:#dc2626;--code:#0f172a;--code-ink:#e2e8f0;--shadow:0 12px 32px -14px rgba(15,23,42,.18)}
+[data-theme="dark"]{--bg:#0b1120;--surface:#111827;--soft:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--line:#334155;--field:#0f172a;--field-line:#475569;--blue:#3b82f6;--blue2:#2563eb;--blue-soft:rgba(59,130,246,.15);--green:#34d399;--red:#f87171;--code:#020617;--code-ink:#e2e8f0;--shadow:0 14px 36px -12px rgba(0,0,0,.48)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 5%,rgba(37,99,235,.1),transparent 32%),radial-gradient(circle at 88% 8%,rgba(124,58,237,.1),transparent 30%),var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1180px;margin:auto;padding:20px 18px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.brand{display:flex;align-items:center;gap:9px;font-weight:850}.dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#10b981)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid transparent;border-radius:10px;padding:9px 13px;font:700 .84rem inherit;cursor:pointer;transition:.15s}.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue2)}.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}.ghost:hover{border-color:var(--blue);color:var(--blue)}.hero{background:linear-gradient(130deg,#0f172a,#1e3a8a 55%,#4f46e5);color:#fff;border-radius:24px;padding:30px;box-shadow:0 22px 45px -18px rgba(30,58,138,.5);margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-70px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.36),transparent 70%)}.eyebrow{display:inline-flex;border:1px solid #ffffff38;background:#ffffff19;border-radius:99px;padding:4px 11px;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.hero h1{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.16;margin:12px 0 8px}.hero p{max-width:800px;color:#dbeafe;margin:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 14px}.metric{background:#ffffff18;border:1px solid #ffffff2d;border-radius:14px;padding:13px 15px;backdrop-filter:blur(6px)}.metric span{display:block;color:#cbd5e1;font-size:.76rem}.metric strong{font-size:1.45rem;font-variant-numeric:tabular-nums}.track{height:9px;background:#ffffff36;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#34d399,#22d3ee);transition:width .2s}.notice{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:13px;background:var(--surface);box-shadow:var(--shadow);padding:13px 17px;margin-bottom:18px}.notice p{margin:4px 0 0;color:var(--muted);font-size:.88rem}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 13px;border-radius:12px;font-weight:750;cursor:pointer}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}.stage{display:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.stage.active{display:block;animation:appear .18s ease}@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}.stage-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}.stage-head h2{margin:0;font-size:1.28rem}.stage-head p{margin:3px 0 0;color:var(--muted);font-size:.88rem}.file{display:inline-flex;text-decoration:none;color:var(--blue);background:var(--soft);border:1px solid var(--line);padding:7px 11px;border-radius:99px;font-size:.8rem;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:11px;min-width:0}.card.full{grid-column:1/-1}.card h3{font-size:.98rem;margin:0}.card p{margin:0;color:var(--muted);font-size:.86rem}.tag{display:inline-block;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-weight:850;font-size:.69rem;padding:3px 8px;letter-spacing:.03em}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.form.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:.75rem;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--field-line);border-radius:9px;padding:9px 10px;background:var(--field);color:var(--ink);font:inherit;font-size:.88rem}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #3b82f655;border-color:var(--blue)}.field textarea{min-height:75px;resize:vertical}.console{background:var(--code);color:var(--code-ink);border:1px solid #334155;border-radius:10px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:48px;font: .82rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.console.ok{border-left:3px solid #10b981}.console.err{border-left:3px solid #ef4444}.console.info{border-left:3px solid #3b82f6}details.code{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:8px 11px}details.code summary{cursor:pointer;color:var(--blue);font-weight:750;font-size:.82rem}pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}details pre{margin:9px 0 0;background:var(--code);color:var(--code-ink);border-radius:8px;padding:11px;font-size:.78rem}.muted{color:var(--muted)}.card-preview{background:linear-gradient(130deg,#1e293b,#1d4ed8 65%,#0284c7);color:#fff;padding:18px;border-radius:16px;box-shadow:0 14px 30px -12px rgba(29,78,216,.55);display:grid;gap:7px}.card-preview small{color:#bfdbfe}.card-preview strong{font-size:1.3rem}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}.toast{position:fixed;bottom:18px;right:18px;padding:10px 15px;border-radius:11px;background:#0f172a;color:#fff;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:none}@media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}}@media(max-width:560px){.wrap{padding:12px 10px 40px}.hero{padding:22px 18px}.stage{padding:15px}.form,.form.three{grid-template-columns:1fr}.metrics{gap:8px}.metric strong{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> Python Journey · Week 03 Studio</div>
+    <div class="actions">
+      <button class="btn ghost" onclick="resetAll()">Khôi phục dữ liệu mẫu</button>
+      <button class="btn ghost" id="themeBtn" onclick="toggleTheme()">Chế độ tối</button>
+    </div>
+  </div>
+  <section class="hero">
+    <span class="eyebrow">Interactive Lab · Conditionals</span>
+    <h1>Tuần 03 — Điều kiện, Boolean &amp; kiểm tra đầu vào</h1>
+    <p>Thử từng TODO bằng dữ liệu của mày, quan sát nhánh điều kiện chạy và đối chiếu mã Python. Trang chạy cục bộ trong trình duyệt, không gửi dữ liệu lên máy chủ.</p>
+    <div class="metrics">
+      <div class="metric"><span>Exercises</span><strong>3 bài</strong></div>
+      <div class="metric"><span>TODO trong exercises</span><strong>11 mục</strong></div>
+      <div class="metric"><span>Practice Labs</span><strong>3 bài</strong></div>
+      <div class="metric"><span>Đã thử trên giao diện</span><strong id="runCount">0</strong></div>
+    </div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+  </section>
+  <div class="notice"><strong>Cách sử dụng:</strong> Chọn tab, nhập dữ liệu rồi bấm <b>Chạy</b>. Các vùng output mô phỏng logic tương ứng bằng JavaScript; chúng không chạy file Python thật. Dùng link “Mở file Python” để chạy bài nộp bằng Python tại máy. <p>Phiếu minh chứng có thể copy thành Markdown. Dữ liệu được lưu trong localStorage của trình duyệt trên thiết bị này.</p></div>
+  <nav class="tabs" role="tablist" aria-label="Các phần Week 03">
+    <button class="tab active" data-tab="guide">00 · Hướng dẫn</button>
+    <button class="tab" data-tab="ex01">01 · if/elif/else</button>
+    <button class="tab" data-tab="ex02">02 · Boolean logic</button>
+    <button class="tab" data-tab="ex03">03 · Nested conditions</button>
+    <button class="tab" data-tab="practice">04 · Practice Labs</button>
+    <button class="tab" data-tab="project">05 · Decision Ticket</button>
+    <button class="tab" data-tab="evidence">06 · Minh chứng</button>
+  </nav>
+
+  <section id="guide" class="stage active">
+    <header class="stage-head"><div><h2>Bắt đầu hành trình</h2><p>Học theo vòng: dự đoán → nhập dữ liệu → chạy → giải thích → tự viết lại bằng Python.</p></div></header>
+    <div class="grid">
+      <article class="card"><span class="tag">01 · EXERCISES</span><h3>Điều kiện cơ bản</h3><p>Nhóm tuổi, xếp loại điểm, năm nhuận, tìm số lớn nhất; điều kiện lái xe, tam giác, mật khẩu và FizzBuzz; ATM, BMI, giá vé.</p><a class="file" href="./exercises/ex01_if_else.py">Mở Exercise 01</a><a class="file" href="./exercises/ex02_logical.py">Mở Exercise 02</a><a class="file" href="./exercises/ex03_nested.py">Mở Exercise 03</a></article>
+      <article class="card"><span class="tag">02 · PRACTICE</span><h3>Ba bài tự luyện</h3><p>Xếp loại điểm, xác thực điều kiện vào cửa và thứ tự ưu tiên miễn phí giao hàng. Test cả input sai lẫn giá trị biên.</p><a class="file" href="./practice/lab01_score.py">Lab 01</a><a class="file" href="./practice/lab02_entry.py">Lab 02</a><a class="file" href="./practice/lab03_shipping.py">Lab 03</a></article>
+      <article class="card"><span class="tag">03 · MINI-PROJECT</span><h3>Decision Ticket</h3><p>Nhập tên, tuổi và loại vé; từ chối dữ liệu không hợp lệ; phân loại vé trẻ em, VIP hoặc standard theo starter chính thức.</p><a class="file" href="./mini-project/decision_ticket.py">Mở mã mini-project</a></article>
+      <article class="card"><span class="tag">04 · SELF-CHECK</span><h3>Lệnh kiểm tra thật</h3><p>Chạy từ gốc repository sau khi tự hoàn thành 3 Practice Labs. Starter chưa làm TODO sẽ FAIL là đúng thiết kế.</p><div class="console">python weeks/week-03-conditionals/practice/checks/check_practice.py --starter</div></article>
+    </div>
+  </section>
+
+  <section id="ex01" class="stage">
+    <header class="stage-head"><div><h2>Exercise 01 · if / elif / else</h2><p>Phân nhóm tuổi, xếp loại điểm, năm nhuận và tìm số lớn nhất mà không dùng max().</p></div><a class="file" href="./exercises/ex01_if_else.py">Mở file Python</a></header>
+    <div class="grid">
+      <article class="card"><span class="tag">TODO 1</span><h3>Phân loại nhóm tuổi</h3><div class="form"><div class="field"><label>Tuổi</label><input id="w3_age" type="number" value="20"></div></div><button class="btn primary" onclick="runAge()">Chạy TODO 1</button><div id="o_age" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if age &lt; 13:
+    print("Thiếu nhi")
+elif age &lt; 18:
+    print("Thiếu niên")
+elif age &lt; 65:
+    print("Người lớn")
+else:
+    print("Người cao tuổi")</pre></details></article>
+      <article class="card"><span class="tag">TODO 2</span><h3>Xếp loại điểm 0–10</h3><div class="form"><div class="field"><label>Điểm</label><input id="w3_score" type="number" step="0.1" value="8.5"></div></div><button class="btn primary" onclick="runScore()">Xếp loại</button><div id="o_score" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if score &lt; 0 or score &gt; 10:
+    print("Điểm không hợp lệ")
+elif score &gt;= 9:
+    print("Xuất sắc")
+elif score &gt;= 8:
+    print("Giỏi")
+elif score &gt;= 6.5:
+    print("Khá")
+elif score &gt;= 5:
+    print("TB")
+else:
+    print("Yếu")</pre></details></article>
+      <article class="card"><span class="tag">TODO 3</span><h3>Kiểm tra năm nhuận</h3><div class="form"><div class="field"><label>Năm</label><input id="w3_year" type="number" value="2024"></div></div><button class="btn primary" onclick="runLeap()">Kiểm tra</button><div id="o_leap" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>is_leap = (year % 400 == 0) or (
+    year % 4 == 0 and year % 100 != 0
+)</pre></details></article>
+      <article class="card"><span class="tag">TODO 4 · THỬ THÁCH</span><h3>Tìm số lớn nhất trong ba số</h3><div class="form three"><div class="field"><label>Số A</label><input id="w3_a" type="number" value="12"></div><div class="field"><label>Số B</label><input id="w3_b" type="number" value="35"></div><div class="field"><label>Số C</label><input id="w3_c" type="number" value="21"></div></div><button class="btn primary" onclick="runLargest()">Tìm số lớn nhất</button><div id="o_largest" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>largest = number_a
+if number_b &gt; largest:
+    largest = number_b
+if number_c &gt; largest:
+    largest = number_c
+print(largest)</pre></details></article>
+    </div>
+  </section>
+
+  <section id="ex02" class="stage">
+    <header class="stage-head"><div><h2>Exercise 02 · Toán tử logic</h2><p>Kết hợp and, or, not; kiểm tra ràng buộc trước khi phân loại.</p></div><a class="file" href="./exercises/ex02_logical.py">Mở file Python</a></header>
+    <div class="grid">
+      <article class="card"><span class="tag">TODO 1</span><h3>Điều kiện lái xe</h3><div class="form"><div class="field"><label>Tuổi</label><input id="w3_drive_age" type="number" value="20"></div><div class="field"><label>Có bằng lái?</label><select id="w3_license"><option value="yes">Có</option><option value="no">Không</option></select></div><div class="field"><label>Tỉnh táo?</label><select id="w3_sober"><option value="yes">Có</option><option value="no">Không</option></select></div></div><button class="btn primary" onclick="runDrive()">Kiểm tra điều kiện</button><div id="o_drive" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if age &gt;= 18 and has_license and is_sober:
+    print("Đủ điều kiện lái xe")
+else:
+    print("Không đủ điều kiện lái xe")</pre></details></article>
+      <article class="card"><span class="tag">TODO 2</span><h3>Phân loại tam giác</h3><div class="form three"><div class="field"><label>Cạnh a</label><input id="w3_ta" type="number" value="5"></div><div class="field"><label>Cạnh b</label><input id="w3_tb" type="number" value="5"></div><div class="field"><label>Cạnh c</label><input id="w3_tc" type="number" value="5"></div></div><button class="btn primary" onclick="runTriangle()">Phân loại</button><div id="o_triangle" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if a &lt;= 0 or b &lt;= 0 or c &lt;= 0:
+    print("Tam giác không hợp lệ")
+elif a + b &lt;= c or a + c &lt;= b or b + c &lt;= a:
+    print("Tam giác không hợp lệ")
+elif a == b == c:
+    print("Tam giác đều")
+elif a == b or a == c or b == c:
+    print("Tam giác cân")
+else:
+    print("Tam giác thường")</pre></details></article>
+      <article class="card"><span class="tag">TODO 3</span><h3>Kiểm tra mật khẩu mạnh</h3><div class="form"><div class="field"><label>Mật khẩu</label><input id="w3_password" type="text" value="Python2026"></div></div><button class="btn primary" onclick="runPassword()">Kiểm tra</button><div id="o_password" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>strong = (
+    len(password) &gt;= 8
+    and any(c.isupper() for c in password)
+    and any(c.islower() for c in password)
+    and any(c.isdigit() for c in password)
+)</pre></details></article>
+      <article class="card"><span class="tag">TODO 4 · THỬ THÁCH</span><h3>FizzBuzz</h3><div class="form"><div class="field"><label>Số nguyên</label><input id="w3_fizz" type="number" value="15"></div></div><button class="btn primary" onclick="runFizz()">Chạy FizzBuzz</button><div id="o_fizz" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if n % 3 == 0 and n % 5 == 0:
+    print("FizzBuzz")
+elif n % 3 == 0:
+    print("Fizz")
+elif n % 5 == 0:
+    print("Buzz")
+else:
+    print(n)</pre></details></article>
+    </div>
+  </section>
+
+  <section id="ex03" class="stage">
+    <header class="stage-head"><div><h2>Exercise 03 · Điều kiện lồng nhau</h2><p>ATM, BMI và máy bán vé xem phim; chú ý thứ tự guard trước quyết định.</p></div><a class="file" href="./exercises/ex03_nested.py">Mở file Python</a></header>
+    <div class="grid">
+      <article class="card"><span class="tag">TODO 1</span><h3>ATM rút tiền</h3><div class="form"><div class="field"><label>Số dư (VND)</label><input id="w3_balance" type="number" step="50000" value="1000000"></div><div class="field"><label>Số tiền rút (VND)</label><input id="w3_withdraw" type="number" step="50000" value="200000"></div></div><button class="btn primary" onclick="runAtm()">Kiểm tra rút tiền</button><div id="o_atm" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if amount &lt;= 0:
+    print("Số tiền rút phải lớn hơn 0")
+elif amount &gt; balance:
+    print("Số dư không đủ")
+elif amount % 50000 != 0:
+    print("Số tiền phải là bội số 50.000 VND")
+else:
+    print("Rút tiền thành công")</pre></details></article>
+      <article class="card"><span class="tag">TODO 2</span><h3>Phân loại BMI</h3><div class="form"><div class="field"><label>Chiều cao (m)</label><input id="w3_height" type="number" step="0.01" value="1.75"></div><div class="field"><label>Cân nặng (kg)</label><input id="w3_weight" type="number" step="0.1" value="70"></div></div><button class="btn primary" onclick="runBmi()">Tính BMI</button><div id="o_bmi" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>bmi = weight / (height ** 2)
+if bmi &lt; 18.5:
+    label = "Thiếu cân"
+elif bmi &lt; 25:
+    label = "Bình thường"
+elif bmi &lt; 30:
+    label = "Thừa cân"
+else:
+    label = "Béo phì"</pre></details></article>
+      <article class="card full"><span class="tag">TODO 3</span><h3>Máy bán vé xem phim</h3><div class="form three"><div class="field"><label>Loại vé</label><select id="w3_ticket"><option value="thuong">Thường · 80.000</option><option value="vip">VIP · 120.000</option></select></div><div class="field"><label>Ngày chiếu</label><select id="w3_day"><option value="thuong">Ngày thường</option><option value="cuoi_tuan">Cuối tuần +30%</option></select></div><div class="field"><label>Tuổi</label><input id="w3_movie_age" type="number" value="22"></div></div><button class="btn primary" onclick="runMovie()">Tính giá vé</button><div id="o_movie" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>price = 120000 if ticket_type == "vip" else 80000
+if day_type == "cuoi_tuan":
+    price *= 1.3
+if age &lt; 12 or age &gt;= 65:
+    price *= 0.5
+elif 18 &lt;= age &lt;= 25:
+    price *= 0.8</pre></details></article>
+    </div>
+  </section>
+
+  <section id="practice" class="stage">
+    <header class="stage-head"><div><h2>Practice Labs · 3 bài tự luyện</h2><p>Mô phỏng các case được ghi trong practice/README.md. Đây là bài bổ sung, không thay exercises.</p></div><a class="file" href="./practice/README.md">Mở hướng dẫn Practice</a></header>
+    <div class="grid">
+      <article class="card"><span class="tag">LAB 01</span><h3>Xếp loại điểm</h3><div class="form"><div class="field"><label>Điểm dạng text</label><input id="w3_lab_score" value="8"></div></div><button class="btn primary" onclick="runLabScore()">Chạy Lab 01</button><div id="o_lab_score" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if not score_text.isdigit():
+    print("Điểm không hợp lệ")
+else:
+    score = int(score_text)
+    if score &gt; 10:
+        print("Điểm không hợp lệ")
+    elif score &gt;= 8:
+        print("Giỏi")
+    elif score &gt;= 5:
+        print("Đạt")
+    else:
+        print("Cần luyện tập")</pre></details></article>
+      <article class="card"><span class="tag">LAB 02</span><h3>Điều kiện vào cửa</h3><div class="form three"><div class="field"><label>Tuổi</label><input id="w3_lab_age" value="18"></div><div class="field"><label>Có vé?</label><select id="w3_lab_ticket"><option value="y">y</option><option value="n">n</option><option value="x">x (sai)</option></select></div><div class="field"><label>Cửa đóng?</label><select id="w3_lab_closed"><option value="n">n</option><option value="y">y</option><option value="x">x (sai)</option></select></div></div><button class="btn primary" onclick="runLabEntry()">Chạy Lab 02</button><div id="o_lab_entry" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>if invalid_input:
+    print("Dữ liệu không hợp lệ")
+elif age &gt;= 18 and has_ticket and not is_closed:
+    print("Được vào")
+else:
+    print("Không được vào")</pre></details></article>
+      <article class="card full"><span class="tag">LAB 03</span><h3>Phí giao hàng</h3><div class="form three"><div class="field"><label>Tổng đơn (VND)</label><input id="w3_lab_amount" value="100000"></div><div class="field"><label>Thành viên?</label><select id="w3_lab_member"><option value="y">y</option><option value="n">n</option><option value="x">x (sai)</option></select></div><div class="field"><label>Giao nhanh?</label><select id="w3_lab_express"><option value="n">n</option><option value="y">y</option><option value="x">x (sai)</option></select></div></div><button class="btn primary" onclick="runLabShipping()">Tính phí</button><div id="o_lab_shipping" class="console info">Chưa chạy.</div><details class="code"><summary>Xem logic Python</summary><pre>free_shipping = (
+    amount &gt;= 200000 or (is_member and amount &gt;= 100000)
+)
+if free_shipping:
+    fee = 0
+elif is_express:
+    fee = 50000
+else:
+    fee = 30000</pre></details></article>
+    </div>
+  </section>
+
+  <section id="project" class="stage">
+    <header class="stage-head"><div><h2>Mini-project · Decision Ticket</h2><p>Bám theo starter chính thức: chỉ xác thực dữ liệu và phân loại loại vé, không tự thêm bảng giá.</p></div><a class="file" href="./mini-project/decision_ticket.py">Mở file Python</a></header>
+    <div class="grid">
+      <article class="card"><span class="tag">LIVE INPUT</span><h3>Thông tin khách</h3><div class="form"><div class="field"><label>Họ tên</label><input id="w3_p_name" value="Nguyễn An"></div><div class="field"><label>Tuổi</label><input id="w3_p_age" value="22"></div><div class="field"><label>Loại vé</label><select id="w3_p_type"><option value="standard">standard</option><option value="vip">vip</option><option value="student">student (không hợp lệ)</option></select></div></div><button class="btn primary" onclick="runDecisionTicket()">Tạo thông tin vé</button><div id="o_decision" class="console info">Chưa chạy.</div></article>
+      <article class="card"><span class="tag">PREVIEW</span><h3>Kết quả phân loại</h3><div id="w3_ticket_preview" class="card-preview"><small>DECISION TICKET</small><strong>Chưa có vé</strong><span>Nhập thông tin và bấm tạo vé.</span></div></article>
+    </div>
+  </section>
+
+  <section id="evidence" class="stage">
+    <header class="stage-head"><div><h2>Phiếu minh chứng Week 03</h2><p>Ghi input đã thử, lỗi đã sửa và lý do nhánh điều kiện đúng.</p></div></header>
+    <div class="grid">
+      <article class="card"><span class="tag">AUTO-SAVE LOCAL</span><h3>Thông tin minh chứng</h3><div class="field"><label>Họ tên / MSSV</label><input id="w3_ev_student" value="Vương Nguyễn Trường Hưng" oninput="updateEvidence()"></div><div class="field"><label>Input thường, biên và sai đã thử</label><textarea id="w3_ev_cases" oninput="updateEvidence()">Score: 4.9, 5, 8, 10, 11; age: 12, 18, 64, 65; shipping: 99999, 100000, 199999, 200000.</textarea></div><div class="field"><label>Một lỗi đã gặp và cách sửa</label><textarea id="w3_ev_bug" oninput="updateEvidence()">Đặt điều kiện >= 5 trước >= 8 sẽ khiến điểm 8 bị xếp loại Đạt; đã sắp xếp ngưỡng từ cao xuống thấp.</textarea></div><div class="field"><label>Giải thích ngắn</label><textarea id="w3_ev_explain" oninput="updateEvidence()">Kiểm tra input trước khi chuyển kiểu; dùng and/or/not theo điều kiện nghiệp vụ; kiểm tra nhánh ưu tiên trước nhánh mặc định.</textarea></div><button class="btn primary" onclick="copyEvidence()">Copy Markdown</button></article>
+      <article class="card"><span class="tag">MARKDOWN PREVIEW</span><h3>Bản xem trước</h3><div id="w3_ev_output" class="console">Đang tạo phiếu...</div></article>
+    </div>
+  </section>
+  <p class="footer">Python Journey · Week 03 Studio · Chạy mô phỏng cục bộ trong trình duyệt · Không phải công cụ chấm điểm chính thức.</p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+let runs=0;
+function el(id){return document.getElementById(id)}
+function val(id){return el(id).value.trim()}
+function number(id){const s=val(id);return s===""?NaN:Number(s)}
+function show(id,msg,kind){el(id).textContent=msg;el(id).className="console "+(kind||"info");runs++;el("runCount").textContent=String(runs);el("progress").style.width=Math.min(100,runs/18*100)+"%"}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function runAge(){const a=number("w3_age");if(!Number.isFinite(a)){show("o_age","Vui lòng nhập tuổi hợp lệ.","err");return}let r=a<0?"Tuổi không hợp lệ":a<13?"Thiếu nhi":a<18?"Thiếu niên":a<65?"Người lớn":"Người cao tuổi";show("o_age","Tuổi "+a+" → "+r,a<0?"err":"ok")}
+function runScore(){const s=number("w3_score");if(!Number.isFinite(s)||s<0||s>10){show("o_score","Điểm không hợp lệ. Phạm vi cho phép: 0–10.","err");return}let r=s>=9?"Xuất sắc":s>=8?"Giỏi":s>=6.5?"Khá":s>=5?"TB":"Yếu";show("o_score","Điểm "+s+" → "+r,"ok")}
+function runLeap(){const y=number("w3_year");if(!Number.isInteger(y)||y<=0){show("o_leap","Năm không hợp lệ.","err");return}const leap=y%400===0||(y%4===0&&y%100!==0);show("o_leap",y+" → "+(leap?"Năm nhuận":"Không phải năm nhuận"),"ok")}
+function runLargest(){const a=number("w3_a"),b=number("w3_b"),c=number("w3_c");if(![a,b,c].every(Number.isFinite)){show("o_largest","Cần nhập đủ ba số hợp lệ.","err");return}let m=a;if(b>m)m=b;if(c>m)m=c;show("o_largest","Ba số: "+a+", "+b+", "+c+"\nSố lớn nhất: "+m,"ok")}
+function runDrive(){const a=number("w3_drive_age"),lic=val("w3_license")==="yes",sober=val("w3_sober")==="yes";if(!Number.isFinite(a)){show("o_drive","Tuổi không hợp lệ.","err");return}const ok=a>=18&&lic&&sober;show("o_drive",ok?"Đủ điều kiện lái xe":"Không đủ điều kiện lái xe",ok?"ok":"err")}
+function runTriangle(){const a=number("w3_ta"),b=number("w3_tb"),c=number("w3_tc");if(![a,b,c].every(Number.isFinite)){show("o_triangle","Cần nhập đủ ba cạnh.","err");return}let r;if(a<=0||b<=0||c<=0||a+b<=c||a+c<=b||b+c<=a)r="Tam giác không hợp lệ";else if(a===b&&b===c)r="Tam giác đều";else if(a===b||a===c||b===c)r="Tam giác cân";else r="Tam giác thường";show("o_triangle",r,r.includes("không")?"err":"ok")}
+function runPassword(){const p=val("w3_password");const ok=p.length>=8&&/[A-ZÀ-Ỹ]/.test(p)&&/[a-zà-ỹ]/.test(p)&&/[0-9]/.test(p);show("o_password",ok?"Mật khẩu mạnh":"Mật khẩu chưa đủ mạnh",ok?"ok":"err")}
+function runFizz(){const n=number("w3_fizz");if(!Number.isInteger(n)){show("o_fizz","Vui lòng nhập số nguyên.","err");return}let r=n%15===0?"FizzBuzz":n%3===0?"Fizz":n%5===0?"Buzz":String(n);show("o_fizz",r,"ok")}
+function runAtm(){const b=number("w3_balance"),a=number("w3_withdraw");if(!Number.isFinite(b)||!Number.isFinite(a)){show("o_atm","Dữ liệu số dư hoặc số tiền không hợp lệ.","err");return}let r;if(a<=0)r="Số tiền rút phải lớn hơn 0";else if(a>b)r="Số dư không đủ";else if(a%50000!==0)r="Số tiền phải là bội số của 50.000 VND";else r="Rút tiền thành công. Số dư còn lại: "+fmt(b-a)+" VND";show("o_atm",r,r.startsWith("Rút tiền")?"ok":"err")}
+function runBmi(){const h=number("w3_height"),w=number("w3_weight");if(!(h>0)||!(w>0)){show("o_bmi","Chiều cao và cân nặng phải lớn hơn 0.","err");return}const bmi=w/(h*h);const label=bmi<18.5?"Thiếu cân":bmi<25?"Bình thường":bmi<30?"Thừa cân":"Béo phì";show("o_bmi","BMI: "+bmi.toFixed(1)+"\nPhân loại: "+label,"ok")}
+function runMovie(){const t=val("w3_ticket"),d=val("w3_day"),age=number("w3_movie_age");if(!["thuong","vip"].includes(t)||!["thuong","cuoi_tuan"].includes(d)||!Number.isInteger(age)||age<0){show("o_movie","Loại vé, ngày hoặc tuổi không hợp lệ.","err");return}let p=t==="vip"?120000:80000;if(d==="cuoi_tuan")p*=1.3;if(age<12||age>=65)p*=.5;else if(age>=18&&age<=25)p*=.8;show("o_movie","Giá vé cuối cùng: "+fmt(p)+" VND","ok")}
+function runLabScore(){const s=val("w3_lab_score");if(!/^[0-9]+$/.test(s)){show("o_lab_score","Điểm không hợp lệ","err");return}const n=Number(s);if(n>10){show("o_lab_score","Điểm không hợp lệ","err");return}show("o_lab_score",n>=8?"Giỏi":n>=5?"Đạt":"Cần luyện tập","ok")}
+function runLabEntry(){const age=val("w3_lab_age"),t=val("w3_lab_ticket"),c=val("w3_lab_closed");if(!/^[0-9]+$/.test(age)||Number(age)>120||!["y","n"].includes(t)||!["y","n"].includes(c)){show("o_lab_entry","Dữ liệu không hợp lệ","err");return}const ok=Number(age)>=18&&t==="y"&&c==="n";show("o_lab_entry",ok?"Được vào":"Không được vào",ok?"ok":"err")}
+function runLabShipping(){const a=val("w3_lab_amount"),m=val("w3_lab_member"),x=val("w3_lab_express");if(!/^[0-9]+$/.test(a)||!["y","n"].includes(m)||!["y","n"].includes(x)){show("o_lab_shipping","Dữ liệu không hợp lệ","err");return}const amount=Number(a),free=amount>=200000||(m==="y"&&amount>=100000),fee=free?0:x==="y"?50000:30000;show("o_lab_shipping","Phí giao hàng: "+fmt(fee)+" VND", "ok")}
+function runDecisionTicket(){const n=val("w3_p_name"),a=val("w3_p_age"),t=val("w3_p_type"),out=el("w3_ticket_preview");if(!n){show("o_decision","Tên không được rỗng","err");out.innerHTML="<small>DECISION TICKET</small><strong>Input bị từ chối</strong>";return}if(!/^[0-9]+$/.test(a)){show("o_decision","Tuổi cần là số nguyên không âm","err");out.innerHTML="<small>DECISION TICKET</small><strong>Input bị từ chối</strong>";return}const age=Number(a);if(age>120){show("o_decision","Tuổi phải nằm trong khoảng 0..120","err");out.innerHTML="<small>DECISION TICKET</small><strong>Input bị từ chối</strong>";return}if(!["standard","vip"].includes(t)){show("o_decision","Input không hợp lệ","err");out.innerHTML="<small>DECISION TICKET</small><strong>Input bị từ chối</strong>";return}const category=age<12?"vé trẻ em":t==="vip"?"vé VIP":"vé standard";show("o_decision",n+": "+category,"ok");out.innerHTML="<small>DECISION TICKET · INPUT HỢP LỆ</small><strong>"+escapeHtml(n)+"</strong><span>"+category+"</span><small>Tuổi: "+age+" · Loại vé: "+t+"</small>"}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateEvidence(){const data={student:val("w3_ev_student"),cases:val("w3_ev_cases"),bug:val("w3_ev_bug"),explain:val("w3_ev_explain")};try{localStorage.setItem("w03_evidence",JSON.stringify(data))}catch(e){}el("w3_ev_output").textContent=["# Minh chứng tự học — Week 03","", "- Sinh viên: "+data.student,"- Input đã thử: "+data.cases,"- Lỗi đã sửa: "+data.bug,"- Giải thích: "+data.explain].join("\n")}
+function copyEvidence(){updateEvidence();const t=el("w3_ev_output").textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Đã copy Markdown")).catch(()=>toast("Copy không khả dụng; hãy chọn và copy thủ công"))}else toast("Trình duyệt không hỗ trợ clipboard")}
+function toast(s){const t=el("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
+function toggleTheme(){const current=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",current);el("themeBtn").textContent=current==="dark"?"Chế độ sáng":"Chế độ tối";try{localStorage.setItem("w03_theme",current)}catch(e){}}
+function resetAll(){const d={w3_age:"20",w3_score:"8.5",w3_year:"2024",w3_a:"12",w3_b:"35",w3_c:"21",w3_drive_age:"20",w3_license:"yes",w3_sober:"yes",w3_ta:"5",w3_tb:"5",w3_tc:"5",w3_password:"Python2026",w3_fizz:"15",w3_balance:"1000000",w3_withdraw:"200000",w3_height:"1.75",w3_weight:"70",w3_ticket:"thuong",w3_day:"thuong",w3_movie_age:"22",w3_lab_score:"8",w3_lab_age:"18",w3_lab_ticket:"y",w3_lab_closed:"n",w3_lab_amount:"100000",w3_lab_member:"y",w3_lab_express:"n",w3_p_name:"Nguyễn An",w3_p_age:"22",w3_p_type:"standard"};Object.keys(d).forEach(k=>{if(el(k))el(k).value=d[k]});["o_age","o_score","o_leap","o_largest","o_drive","o_triangle","o_password","o_fizz","o_atm","o_bmi","o_movie","o_lab_score","o_lab_entry","o_lab_shipping","o_decision"].forEach(k=>{el(k).textContent="Chưa chạy.";el(k).className="console info"});el("w3_ticket_preview").innerHTML="<small>DECISION TICKET</small><strong>Chưa có vé</strong><span>Nhập thông tin và bấm tạo vé.</span>";runs=0;el("runCount").textContent="0";el("progress").style.width="0%";toast("Đã khôi phục dữ liệu mẫu")}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab))}));
+try{const theme=localStorage.getItem("w03_theme");if(theme==="dark"){document.documentElement.setAttribute("data-theme","dark");el("themeBtn").textContent="Chế độ sáng"}const ev=JSON.parse(localStorage.getItem("w03_evidence")||"null");if(ev){el("w3_ev_student").value=ev.student||"";el("w3_ev_cases").value=ev.cases||"";el("w3_ev_bug").value=ev.bug||"";el("w3_ev_explain").value=ev.explain||""}}catch(e){}
+updateEvidence();
+</script>
+</body>
+</html>
