@@ -9,14 +9,16 @@ if not raw_text:
 else:
     normalized = " ".join(raw_text.lower().split())
     words = normalized.split()
-    course_codes = re.findall(r"PJ-[0-9]{3}", raw_text)
+    course_codes = re.findall(r"PJ-\\d{3}", raw_text)
 
+    # Match the starter's substring-count requirement and expose exact-word
+    # counting separately so the distinction is explicit.
+    python_count = normalized.count("python")
     exact_python_count = words.count("python")
-    substring_python_count = normalized.count("python")
 
     print(f"normalized={normalized}")
     print(f"characters={len(normalized)}")
     print(f"words={len(words)}")
+    print(f"python_count={python_count}")
     print(f"python_exact_word_count={exact_python_count}")
-    print(f"python_substring_count={substring_python_count}")
     print(f"course_codes={course_codes}")
