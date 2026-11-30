@@ -5,7 +5,7 @@
 - Chuẩn hóa bằng strip(), lower(), split(), join().
 - Thống kê số ký tự và số từ sau chuẩn hóa.
 - Đếm python theo chuỗi con bằng str.count(), đồng thời đếm từ riêng bằng list.count() để thấy sự khác biệt (ví dụ pythonic).
-- Trích mã khóa học dạng PJ- + 3 chữ số bằng Regex PJ-\\d{3}, theo đúng starter chính thức.
+- Trích mã khóa học dạng PJ- theo sau bởi đúng 3 chữ số, theo đúng starter chính thức.
 - Hiển thị output theo từng dòng dễ kiểm tra.
 
 ## Chạy
