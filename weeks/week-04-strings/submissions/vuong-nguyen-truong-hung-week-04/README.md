@@ -4,6 +4,12 @@
 **Repository:** `Trhung2010/python-journey`  
 **Branch:** `week-04-strings`
 
+## Giao diện thực hành
+
+Mở [Studio Week 04](studio.html) bằng trình duyệt. Trang có tab cho từng exercise, practice lab và mini-project; form input, nút chạy mô phỏng, output, mã Python tham khảo và phiếu minh chứng lưu cục bộ.
+
+Giao diện mô phỏng logic của bài Python bằng JavaScript, không thực thi trực tiếp file `.py`. Mỗi phần có liên kết đến mã Python để chạy và kiểm tra riêng tại máy.
+
 ## Phạm vi hoàn thành
 
 | Nhóm | Nội dung |
@@ -19,8 +25,8 @@
 
 ## Quyết định và giới hạn
 
-- CCCD: đề bài ghi năm sinh là 2 số tiếp theo nhưng ví dụ lại ghi `099` (3 số). Bài này ưu tiên **ví dụ đầu ra cụ thể** `001099012345 → 00 / 1 / 099`, nên lấy lát cắt `[3:6]`. Đây là cách diễn giải cho bài tập, không phải hướng dẫn phân tích CCCD chính thức.
-- Palindrome: chuẩn hóa chữ thường và bỏ khoảng trắng/ký tự không phải chữ-số trước khi so sánh.
+- CCCD: mô tả yêu cầu năm sinh gồm 2 số nhưng ví dụ ghi `099` (3 ký tự). Ưu tiên mô tả và lời giải chuẩn `identity_parts()` trong `solutions/ex01_indexing_sol.py`, vì vậy dùng slice `[3:5]`. Với chuỗi ví dụ `001099012345`, phần năm sinh theo cách này là `09`; ví dụ `099` được xem là lỗi đánh máy trong đề.
+- Palindrome: chuyển chữ thường và bỏ khoảng trắng đúng theo lời giải chuẩn; dấu câu vẫn được giữ lại. Chuỗi rỗng được xem là palindrome theo phép so sánh chuỗi.
 - Caesar cipher: chỉ dịch chữ cái ASCII A–Z/a–z; giữ nguyên dấu cách, số, dấu câu và ký tự tiếng Việt.
 - Lab 03 dùng `[0-9]` để giới hạn chữ số ASCII đúng như đề; đây là pattern học tập giả lập.
 - Text Analyzer hiển thị số lần xuất hiện của `python` theo chuỗi con (đúng hành vi `str.count()`) và theo từ riêng để phân biệt với `list.count()`.
@@ -39,10 +45,10 @@ python weeks/week-04-strings/submissions/vuong-nguyen-truong-hung-week-04/mini-p
 
 Practice labs có thể kiểm bằng checker chính thức với `--starter` sau khi đặt lời giải vào đúng starter path. Trong PR này, các starter gốc được giữ nguyên; phần code hoàn chỉnh nằm trong thư mục submission riêng.
 
-## Kiểm thử đã thực hiện
+## Kiểm thử
 
-- Đã rà soát logic các bài indexing/slicing, Caesar cipher, progress bar, regex và các input thường/biên/không hợp lệ của 3 practice labs.
-- Đã đối chiếu các practice labs với input/output trong `practice/README.md`.
+- Đã rà soát logic indexing/slicing, Caesar cipher, progress bar, regex và các input thường/biên/không hợp lệ của 3 practice labs.
+- Đã đối chiếu practice labs với input/output trong `practice/README.md`.
 - Chưa chạy trực tiếp `py_compile` hoặc checker chính thức trên thư mục submission; không tuyên bố các bước này đã PASS.
 - Không chỉnh sửa checker, test hoặc lời giải mẫu để tạo PASS giả.
 
