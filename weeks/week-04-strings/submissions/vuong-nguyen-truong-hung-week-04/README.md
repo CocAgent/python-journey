@@ -23,7 +23,7 @@
 - Palindrome: chuẩn hóa chữ thường và bỏ khoảng trắng/ký tự không phải chữ-số trước khi so sánh.
 - Caesar cipher: chỉ dịch chữ cái ASCII A–Z/a–z; giữ nguyên dấu cách, số, dấu câu và ký tự tiếng Việt.
 - Lab 03 dùng `[0-9]` để giới hạn chữ số ASCII đúng như đề; đây là pattern học tập giả lập.
-- Text Analyzer hiển thị cả số lần xuất hiện dưới dạng chuỗi con và số lần xuất hiện như một từ riêng để làm rõ khác biệt giữa `str.count()` và `list.count()`.
+- Text Analyzer hiển thị số lần xuất hiện của `python` theo chuỗi con (đúng hành vi `str.count()`) và theo từ riêng để phân biệt với `list.count()`.
 
 ## Chạy bài
 
@@ -37,13 +37,13 @@ python weeks/week-04-strings/submissions/vuong-nguyen-truong-hung-week-04/exerci
 python weeks/week-04-strings/submissions/vuong-nguyen-truong-hung-week-04/mini-project/text_analyzer.py
 ```
 
-Practice labs có thể kiểm bằng checker chính thức với `--starter` sau khi chép/đặt lời giải vào đúng starter path. Trong PR này, các starter gốc được giữ nguyên; phần code hoàn chỉnh nằm trong thư mục submission riêng.
+Practice labs có thể kiểm bằng checker chính thức với `--starter` sau khi đặt lời giải vào đúng starter path. Trong PR này, các starter gốc được giữ nguyên; phần code hoàn chỉnh nằm trong thư mục submission riêng.
 
 ## Kiểm thử đã thực hiện
 
-- Kiểm tra cú pháp bằng `py_compile` cho toàn bộ file Python trong submission.
-- Kiểm tra các hàm Caesar, palindrome, chuẩn hóa text, trích mã và kiểm mã bằng các trường hợp thường/biên.
-- Practice labs được đối chiếu với input/output trong `practice/README.md`.
+- Đã rà soát logic các bài indexing/slicing, Caesar cipher, progress bar, regex và các input thường/biên/không hợp lệ của 3 practice labs.
+- Đã đối chiếu các practice labs với input/output trong `practice/README.md`.
+- Chưa chạy trực tiếp `py_compile` hoặc checker chính thức trên thư mục submission; không tuyên bố các bước này đã PASS.
 - Không chỉnh sửa checker, test hoặc lời giải mẫu để tạo PASS giả.
 
 ## Sử dụng AI
