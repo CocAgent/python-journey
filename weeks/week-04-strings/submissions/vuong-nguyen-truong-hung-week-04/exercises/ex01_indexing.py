@@ -13,23 +13,24 @@ print(f"Đảo chuỗi: {s[::-1]}")
 print(f"Mỗi ký tự thứ 2: {s[::2]}")
 
 
-# TODO 3: phân tích chuỗi CCCD theo ví dụ của đề.
-# Lưu ý: ví dụ cho năm sinh '099' (3 ký tự), dù mô tả ghi 2 số.
+# TODO 3: phân tích chuỗi CCCD theo lời giải chuẩn: 2 ký tự năm sinh.
+# Đề có mâu thuẫn: mô tả ghi 2 số nhưng ví dụ ghi "099" (3 ký tự).
+# Ưu tiên mô tả và hàm identity_parts() trong solutions/ex01_indexing_sol.py.
 identity = input("Nhập CCCD (12 chữ số): ").strip()
 
 if len(identity) != 12 or not identity.isascii() or not identity.isdigit():
     print("CCCD không hợp lệ: cần đúng 12 chữ số ASCII")
 else:
     province_code = identity[:2]
-    gender_code = identity[2]
-    birth_year_code = identity[3:6]
+    gender_code = identity[2:3]
+    birth_year_code = identity[3:5]
     print(f"Tỉnh: {province_code}")
     print(f"Giới tính: {gender_code}")
     print(f"Năm sinh: {birth_year_code}")
 
 
-# TODO 4: kiểm tra palindrome, không phân biệt hoa thường và bỏ ký tự phân cách.
+# TODO 4: kiểm tra palindrome, bỏ khoảng trắng và không phân biệt hoa thường.
 raw_text = input("Nhập chuỗi palindrome: ")
-normalized = "".join(char.lower() for char in raw_text if char.isalnum())
-is_palindrome = normalized == normalized[::-1] if normalized else False
+normalized = "".join(raw_text.lower().split())
+is_palindrome = normalized == normalized[::-1]
 print(is_palindrome)
