@@ -9,7 +9,7 @@ if not raw_text:
 else:
     normalized = " ".join(raw_text.lower().split())
     words = normalized.split()
-    course_codes = re.findall(r"PJ-\\d{3}", raw_text)
+    course_codes = re.findall(r"PJ-\d{3}", raw_text)
 
     # Match the starter's substring-count requirement and expose exact-word
     # counting separately so the distinction is explicit.
