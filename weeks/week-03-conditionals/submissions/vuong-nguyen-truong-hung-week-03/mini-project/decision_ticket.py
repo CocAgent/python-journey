@@ -11,9 +11,7 @@ elif not age_text.isdigit():
 else:
     age = int(age_text)
 
-    if age > 120:
-        print("Tuổi phải nằm trong khoảng 0..120")
-    elif ticket_type not in ("standard", "vip"):
+    if age > 120 or ticket_type not in ("standard", "vip"):
         print("Input không hợp lệ")
     elif age < 12:
         print(f"{name}: vé trẻ em")
