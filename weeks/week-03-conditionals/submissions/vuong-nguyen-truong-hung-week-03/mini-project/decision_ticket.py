@@ -14,19 +14,10 @@ else:
     if age > 120:
         print("Tuổi phải nằm trong khoảng 0..120")
     elif ticket_type not in ("standard", "vip"):
-        print("Loại vé không hợp lệ")
+        print("Input không hợp lệ")
+    elif age < 12:
+        print(f"{name}: vé trẻ em")
+    elif ticket_type == "vip":
+        print(f"{name}: vé VIP")
     else:
-        if ticket_type == "vip":
-            price = 120_000
-        else:
-            price = 80_000
-
-        if age < 12:
-            price *= 0.5
-            category = "vé trẻ em"
-        elif ticket_type == "vip":
-            category = "vé VIP"
-        else:
-            category = "vé standard"
-
-        print(f"{name}: {category} — {round(price):,} VND")
+        print(f"{name}: vé standard")
