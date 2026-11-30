@@ -12,7 +12,7 @@ for multiplier in range(1, 11):
     print(f"5 x {multiplier:>2} = {5 * multiplier:>3}")
 
 
-# TODO 3: formatted invoice.
+# TODO 3: formatted invoice (20-character product column, 10-character price column).
 items = [
     ("Cà phê", 35_000),
     ("Bánh mì", 25_000),
@@ -20,14 +20,14 @@ items = [
 ]
 total = sum(price for _, price in items)
 
-print("=" * 29)
-print(f"{'SẢN PHẨM':<18}{'GIÁ (VNĐ)':>11}")
-print("-" * 29)
+print("=" * 30)
+print(f"{'SẢN PHẨM':<20}{'GIÁ (VNĐ)':>10}")
+print("-" * 30)
 for name, price in items:
-    print(f"{name:<18}{price:>11,}")
-print("-" * 29)
-print(f"{'TỔNG CỘNG':<18}{total:>11,}")
-print("=" * 29)
+    print(f"{name:<20}{price:>10,}")
+print("-" * 30)
+print(f"{'TỔNG CỘNG':<20}{total:>10,}")
+print("=" * 30)
 
 
 # TODO 4: progress bar with input validation.
